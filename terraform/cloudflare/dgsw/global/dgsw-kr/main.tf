@@ -14,3 +14,12 @@ resource "cloudflare_dns_record" "spot" {
   proxied = false
   ttl     = 1
 }
+
+resource "cloudflare_dns_record" "sunrise" {
+  zone_id = cloudflare_zone.dgsw_kr.id
+  name    = "sunrise.dgsw.kr"
+  type    = "CNAME"
+  content = "apah.site"
+  proxied = false
+  ttl     = 1
+}
